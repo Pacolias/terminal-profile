@@ -28,8 +28,8 @@ session. Run them as yourself, **not** with `sudo`: they ask for your password w
 ./install_profile.sh
 ```
 
-1. **`install_powerline.sh`**: installs the Powerline fonts and symbols (RobotoMono for Powerline
-   into `~/.local/share/fonts`) and the Powerline statusline for Vim (`~/.vimrc`).
+1. **`install_powerline.sh`**: installs the Powerline symbols the prompt needs (`fonts-powerline`) and
+   the RobotoMono for Powerline fonts (into `~/.local/share/fonts`).
 2. **`install_terminal.sh`**: installs zsh and Oh My Zsh.
 3. **`install_profile.sh`**:
    - installs the `zsh-autosuggestions` and `zsh-syntax-highlighting` plugins

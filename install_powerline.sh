@@ -12,20 +12,11 @@ if [ "$(id -u)" -eq 0 ]; then
 	exit 1
 fi
 
-# Install Powerline for VIM.
-# Ubuntu packages Powerline itself (python3-powerline), so we install it with
-# apt instead of `pip3 install --user`: since Ubuntu 23.04 pip refuses to
-# touch the system Python (PEP 668 "externally-managed-environment") unless
-# you pass --break-system-packages, and every Ubuntu release bumps the Python
-# minor version (3.14 on 26.10), which would orphan a --user install. The apt
-# package installs the vim bindings into /usr/lib/python3/dist-packages,
-# which configs/.vimrc picks up.
+# fonts-powerline provides the PowerlineSymbols fallback font, which is what
+# renders the zsh theme's arrows and Git branch glyphs in Ptyxis with the
+# system monospace font.
 sudo apt-get update
-sudo apt-get install -y vim python3-powerline fonts-powerline
-
-# Copy into the invoking user's home directory (no sudo: that would create
-# root-owned dotfiles under $HOME that the user can no longer edit/delete).
-cp configs/.vimrc ~/.vimrc
+sudo apt-get install -y fonts-powerline
 
 # Install the patched Powerline font. Delegates to fonts/install.sh, which
 # installs to the XDG-standard ~/.local/share/fonts on Linux.

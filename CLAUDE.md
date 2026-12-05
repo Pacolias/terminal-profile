@@ -19,7 +19,7 @@ There's no single entrypoint; the three top-level scripts are meant to be run in
 root (each does `sudo apt-get install` / copies files into `$HOME`, so they mutate the local machine):
 
 ```bash
-./install_powerline.sh   # Powerline fonts + VIM Powerline config (installs configs/.vimrc to ~/.vimrc)
+./install_powerline.sh   # Powerline fonts (fonts-powerline symbols + patched RobotoMono via fonts/install.sh)
 ./install_terminal.sh    # Installs ZSH + Oh My Zsh (unattended: RUNZSH=no CHSH=no)
 ./install_profile.sh     # Installs zsh plugins, theme, .zshrc, dconf terminal profile; switches default shell to zsh
 ```
@@ -42,12 +42,9 @@ calls need the GNOME desktop session's bus — running it as root or over SSH fa
 These are things that broke (or would break) on current Ubuntu vs. the Ubuntu 20 the scripts were
 originally written for — keep them in mind if bumping the target OS again:
 
-- Powerline is installed from apt (`python3-powerline`, plus `vim` and `fonts-powerline`) instead of
-  `pip3 install --user powerline-status`: pip needs `--break-system-packages` on Ubuntu 23.04+ (PEP 668)
-  and a `--user` install is tied to one Python minor version, which changes every release (3.14 on
-  26.10). The apt package puts the vim binding in `/usr/lib/python3/dist-packages/powerline/bindings/vim`.
-- `configs/.vimrc` no longer hardcodes a `python3.8` path for the Powerline vim binding — it adds the
-  apt path above and also globs `~/.local/lib/python3*/site-packages/...` for older pip-based installs.
+- Vim support was removed entirely (owner doesn't use Vim): no `vim`/`python3-powerline` install, no
+  `configs/.vimrc`. Previously it pip-installed `powerline-status`, which on Ubuntu 23.04+ needs
+  `--break-system-packages` (PEP 668) — irrelevant now. Don't reintroduce Vim setup unless asked.
 - Oh My Zsh's installer now lives at `ohmyzsh/ohmyzsh` on GitHub, not `robbyrussell/oh-my-zsh`
   (`raw.github.com` no longer redirects reliably); `install_terminal.sh` uses the current URL and runs
   it with `RUNZSH=no CHSH=no` so it doesn't drop into an interactive shell mid-script.
