@@ -88,9 +88,13 @@ from user-imported ones.
   palette's `Name=` value is also its id for lookup purposes). Ptyxis applies this live via a
   `notify::palette` binding — no new window/restart needed, unlike GNOME Terminal. If
   `default-profile-uuid` is empty the script falls back to the first entry of `profile-uuids`.
-- **Font and opacity**: the font is global in Ptyxis (`org.gnome.Ptyxis` `use-system-font`/`font-name`,
-  set to `Roboto Mono for Powerline 14` like the dconf profile); opacity is per profile
-  (`opacity`, a double 0.0–1.0, set to 0.97 = the dconf profile's 3% transparency).
+- **Opacity**: per profile (`opacity`, a double 0.0–1.0, set to 0.97 = the dconf profile's 3%
+  transparency).
+- **Do NOT set the Ptyxis font** (`org.gnome.Ptyxis` `use-system-font`/`font-name`, global, not per
+  profile). Tried setting `Roboto Mono for Powerline 14` to match the dconf profile: on Ubuntu 26.10 /
+  Ptyxis 50.1 it rendered with huge letter spacing and was unreadable, so it was reverted
+  (`gsettings reset` both keys). The system `Monospace 10` + `fonts-powerline`'s `PowerlineSymbols`
+  fallback renders the theme's glyphs fine.
 - Re-verified on Ubuntu 26.10 with Ptyxis 50.1: same palette format (bundled palettes still ship
   `[Palette]`/`[Light]`/`[Dark]`), `--import-palette` and the GSettings keys above unchanged.
 - `dpkg -L ptyxis` lists no loose `.palette`/`.gresource` files — everything bundled is compiled

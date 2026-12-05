@@ -80,10 +80,10 @@ if command -v ptyxis >/dev/null 2>&1; then
 		gsettings set "$ptyxis_profile" opacity 0.97
 	fi
 
-	# The font is global in Ptyxis (not per profile). Same font as the
-	# GNOME Terminal profile; the Powerline glyphs in the zsh theme need it.
-	gsettings set org.gnome.Ptyxis use-system-font false
-	gsettings set org.gnome.Ptyxis font-name 'Roboto Mono for Powerline 14'
+	# The font is deliberately left alone: forcing 'Roboto Mono for Powerline'
+	# in Ptyxis renders with huge letter spacing on Ubuntu 26.10 and is
+	# unreadable. The theme's Powerline glyphs still render with the system
+	# monospace font thanks to the fonts-powerline symbol fallback.
 fi
 
 # --- GNOME Terminal: kept as a fallback for setups that still use it ---

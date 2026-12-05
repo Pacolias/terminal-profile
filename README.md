@@ -81,8 +81,9 @@ you have (see below), and switches your default shell to zsh.
 default terminal, not GNOME Terminal (even if the `gnome-terminal` package happens to be installed
 too). The script detects whichever one is present (`command -v ptyxis` / `command -v gnome-terminal`)
 and configures it accordingly — Ptyxis via `ptyxis --import-palette` on
-`configs/Pixegami.palette` plus `gsettings` (palette, 97% opacity and the
-`Roboto Mono for Powerline 14` font, which the theme's Powerline glyphs need), GNOME Terminal via `dconf` on
+`configs/Pixegami.palette` plus `gsettings` (palette and 97% opacity; the font is left as the
+system monospace one, since the patched RobotoMono renders badly spaced in Ptyxis and the prompt
+glyphs work anyway via `fonts-powerline`), GNOME Terminal via `dconf` on
 `configs/terminal_profile.dconf`. Ptyxis picks up the new palette live; GNOME Terminal only applies
 its new default profile to windows opened after the script runs, so close and reopen the terminal if
 you were using one.
