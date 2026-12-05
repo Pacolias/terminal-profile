@@ -109,14 +109,11 @@ dconf dump /org/gnome/terminal/legacy/profiles:/ > gnome-terminal-profiles.dconf
 How to display terminal information. I used to use [Neofetch](https://github.com/dylanaraps/neofetch),
 but that project is unmaintained and was dropped from Ubuntu's repositories, so this now uses its
 actively-maintained replacement, [fastfetch](https://github.com/fastfetch-cli/fastfetch), with
-`configs/fastfetch-config.jsonc` giving it the same Pixegami color scheme (aqua/hacker-green logo,
-matching label/title colors) instead of fastfetch's default colors.
+`configs/fastfetch-config.jsonc` giving it the same look as the screenshot above (old-style Ubuntu
+logo, Pixegami teal/mint/green colors, same list of fields). `install_profile.sh` installs fastfetch
+and copies that config to `~/.config/fastfetch/config.jsonc` for you, so just run:
 
 ```bash
-sudo apt-get install fastfetch
-mkdir -p ~/.config/fastfetch
-cp configs/fastfetch-config.jsonc ~/.config/fastfetch/config.jsonc
-
 fastfetch
 ```
 

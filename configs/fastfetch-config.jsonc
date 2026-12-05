@@ -1,15 +1,18 @@
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+  // Matches terminal_screenshot.png (old `neofetch --ascii_colors 6 7 --colors 2 2 2 2`):
+  // old-style Ubuntu logo, colors sampled from the screenshot / configs/Pixegami.palette.
   "logo": {
+    "source": "ubuntu_old",
     "color": {
-      "1": "#93FF91",
-      "2": "#16A085"
+      "1": "#16A085",
+      "2": "#86FFAF"
     }
   },
   "display": {
     "color": {
       "keys": "#49FF6D",
-      "title": "#93FF91"
+      "title": "#49FF6D"
     }
   },
   "modules": [
@@ -27,19 +30,10 @@
     "wmtheme",
     "theme",
     "icons",
-    "font",
-    "cursor",
     "terminal",
-    "terminalfont",
     "cpu",
     "gpu",
     "memory",
-    "swap",
-    "disk",
-    "localip",
-    "battery",
-    "poweradapter",
-    "locale",
     "break",
     "colors"
   ]

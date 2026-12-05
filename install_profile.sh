@@ -34,7 +34,7 @@ script_dir="$(cd "$(dirname "$0")" && pwd)"
 # be installed. Whichever of the two is actually present gets configured
 # below.
 sudo apt-get update
-sudo apt-get install -y dconf-cli libglib2.0-bin
+sudo apt-get install -y dconf-cli libglib2.0-bin fastfetch
 
 # Install plug-ins (skip re-cloning if they're already there, e.g. if you
 # run this script again; you can git-pull inside each folder to update them).
@@ -52,6 +52,11 @@ cp "$script_dir/configs/.zshrc" ~/.zshrc
 
 # Copy the modified Agnoster Theme
 cp "$script_dir/configs/pixegami-agnoster.zsh-theme" ~/.oh-my-zsh/themes/pixegami-agnoster.zsh-theme
+
+# fastfetch config (Pixegami colors + old-style Ubuntu logo, like
+# terminal_screenshot.png). Overwrites any existing one, same as .zshrc.
+mkdir -p ~/.config/fastfetch
+cp "$script_dir/configs/fastfetch-config.jsonc" ~/.config/fastfetch/config.jsonc
 
 # --- Ptyxis: the default terminal on Ubuntu 26.04 / 26.10 ---
 # Ptyxis doesn't take raw RGB per profile like GNOME Terminal; it picks a

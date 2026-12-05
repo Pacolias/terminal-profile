@@ -104,7 +104,8 @@ from user-imported ones.
 
 ## fastfetch theming
 
-`configs/fastfetch-config.jsonc` (copy to `~/.config/fastfetch/config.jsonc`) is the equivalent of the
+`configs/fastfetch-config.jsonc` (`install_profile.sh` installs `fastfetch` and copies it to
+`~/.config/fastfetch/config.jsonc`) is the equivalent of the
 old `neofetch --ascii_colors 6 7 --colors 2 2 2 2` invocation, adapted to fastfetch's JSON config
 (`logo.color."1".."9"` for the ASCII logo, `display.color.keys`/`display.color.title` for text —
 [schema](https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json), color syntax
@@ -115,6 +116,13 @@ original neofetch ANSI indices 6/7/2 — those indices pointed at *different* ac
 custom GNOME Terminal palette (index 6 was a teal `#16A085`, not literal cyan; index 7 was light gray
 `#BDC3C7`, not white) than what their names suggest, which is why matching the reference screenshot
 required picking the palette's real hex values rather than passing `--color cyan` style names.
+
+To match `terminal_screenshot.png` exactly (colors sampled from the PNG's pixels):
+- `logo.source` is `ubuntu_old` (the circle-of-friends logo made of `s`/`M` chars) — fastfetch's default
+  `ubuntu` logo is the newer one and doesn't match. In `ubuntu_old`, color `1` paints the `s` chars
+  (`#16A085` teal) and color `2` the `M`/`N`/`h` chars (`#86FFAF`, the palette foreground).
+- `keys` and `title` are both `#49FF6D`; values use the default text color (palette foreground).
+- `modules` is trimmed to the fields shown in the screenshot (no font/cursor/swap/disk/ip/locale/etc.).
 
 ## Architecture / how the pieces fit together
 
