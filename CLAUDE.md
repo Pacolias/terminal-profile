@@ -4,6 +4,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
+The README is deliberately short (title "Paco Terminal Profile", credit + link to the original
+[pixegami/terminal-profile](https://github.com/pixegami/terminal-profile), the 3 scripts in order with
+what each does). The owner doesn't want filler there — keep it that way.
+
 A personal terminal setup for Ubuntu/Linux (bash/zsh scripts + config files) that installs Powerline
 fonts, Oh My Zsh, and a customized Agnoster theme with a GNOME Terminal color profile. There is no
 build system, package manager, linter, or test suite — this repo is a set of installer shell scripts
@@ -47,8 +51,8 @@ originally written for — keep them in mind if bumping the target OS again:
 - Oh My Zsh's installer now lives at `ohmyzsh/ohmyzsh` on GitHub, not `robbyrussell/oh-my-zsh`
   (`raw.github.com` no longer redirects reliably); `install_terminal.sh` uses the current URL and runs
   it with `RUNZSH=no CHSH=no` so it doesn't drop into an interactive shell mid-script.
-- `neofetch` (README "Notes" section) was dropped from Debian/Ubuntu's repositories after the upstream
-  project was archived; the README now points at `fastfetch` instead, themed via
+- `neofetch` was dropped from Debian/Ubuntu's repositories after the upstream project was archived;
+  `install_profile.sh` installs `fastfetch` instead, themed via
   `configs/fastfetch-config.jsonc` (see below) rather than neofetch's `--ascii_colors`/`--colors` flags.
 - **Ubuntu 26.04/26.10 ship [Ptyxis](https://gitlab.gnome.org/chergert/ptyxis) as the default terminal
   app, not GNOME Terminal** (26.10 doesn't even install `gnome-terminal`) — confirmed by actually testing on Ubuntu 26.04.1 ("resolute" in apt), where
@@ -134,13 +138,12 @@ cropped to end right after fastfetch's color blocks, without the trailing prompt
 - `configs/terminal_profile.dconf` is loaded into a **hardcoded GNOME Terminal profile UUID**
   (`fb358fc9-49ea-4252-ad34-1d25c649e633`) by `install_profile.sh`, which then registers that same
   UUID in the terminal's profile list and sets it as default via `dconf write`. If you regenerate the
-  dconf dump (see README "Notes" section: `dconf dump /org/gnome/terminal/legacy/profiles:/ > ...`),
+  dconf dump (`dconf dump /org/gnome/terminal/legacy/profiles:/ > ...`),
   the UUID embedded in the dumped file and the UUID hardcoded in `install_profile.sh` must match.
 - `install_profile.sh` clones `zsh-syntax-highlighting` and `zsh-autosuggestions` into
   `~/.oh-my-zsh/custom/plugins`, but only if each folder isn't already there, so re-running the script
   is safe.
-- macOS is not really supported yet: the README notes the terminal commands differ and macOS users
-  need to manually adapt the `.sh` files. Only `fonts/install.sh` has explicit macOS (`Darwin`) handling.
+- macOS is not supported (the README only covers Ubuntu); the `.sh` files would need adapting. Only `fonts/install.sh` has explicit macOS (`Darwin`) handling.
 
 ## Key hardcoded values to keep in sync when editing
 
