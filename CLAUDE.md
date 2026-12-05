@@ -117,7 +117,9 @@ custom GNOME Terminal palette (index 6 was a teal `#16A085`, not literal cyan; i
 `#BDC3C7`, not white) than what their names suggest, which is why matching the reference screenshot
 required picking the palette's real hex values rather than passing `--color cyan` style names.
 
-To match `terminal_screenshot.png` exactly (colors sampled from the PNG's pixels):
+To match the original Pixegami screenshot (colors sampled from its pixels; `terminal_screenshot.png`
+has since been replaced by the repo owner's own Ubuntu 26.10 / Ptyxis capture of this same setup,
+cropped to end right after fastfetch's color blocks, without the trailing prompt line):
 - `logo.source` is `ubuntu_old` (the circle-of-friends logo made of `s`/`M` chars) — fastfetch's default
   `ubuntu` logo is the newer one and doesn't match. In `ubuntu_old`, color `1` paints the `s` chars
   (`#16A085` teal) and color `2` the `M`/`N`/`h` chars (`#86FFAF`, the palette foreground).
