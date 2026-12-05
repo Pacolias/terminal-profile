@@ -9,10 +9,11 @@ app. For MacOS, I use [iTerm2](https://iterm2.com/).
 > will be different. You'll just have to open the `.sh` files and figure out how to adapt it to MacOS
 > until I can prepare MacOS commands.
 
-These commands target Ubuntu 26.04.1 LTS (GNOME desktop). They were originally written for
-Ubuntu 20 back in May 2022 and have since been updated for changes in newer Ubuntu releases:
-Debian/Ubuntu now refuses unmanaged `pip install` calls (PEP 668), the Oh My Zsh installer moved
-to a new URL, `neofetch` (mentioned below) is no longer packaged, and Ubuntu 26.04.1 ships
+These commands target Ubuntu 26.10 (GNOME desktop), and also work on Ubuntu 26.04 LTS. They were
+originally written for Ubuntu 20 back in May 2022 and have since been updated for changes in newer
+Ubuntu releases: Powerline is now installed from apt (`python3-powerline`) instead of `pip`, which
+Ubuntu restricts since 23.04 (PEP 668), the Oh My Zsh installer moved to a new URL, `neofetch`
+(mentioned below) is no longer packaged, and current Ubuntu ships
 [Ptyxis](https://gitlab.gnome.org/chergert/ptyxis) as the default terminal app instead of GNOME
 Terminal (both are supported — see "Profile" below).
 
@@ -46,9 +47,10 @@ the terminal profile theme.
 ./install_powerline.sh
 ```
 
-> Since Ubuntu 23.04, `pip install` refuses to touch system-managed Python packages unless you pass
-> `--break-system-packages` (this script already does that for you). If you ever run the
-> `powerline-status` install by hand, you'll need to add that flag too.
+> Powerline comes from Ubuntu's own `python3-powerline` package (plus `vim` and `fonts-powerline`), so
+> there's no `pip install` involved anymore — since Ubuntu 23.04 `pip` refuses to install into the
+> system Python without `--break-system-packages`. If you installed Powerline with
+> `pip3 install --user` in the past, `configs/.vimrc` still finds that copy too.
 
 ### ZSH, OhMyZSH and Plugins
 
@@ -75,11 +77,12 @@ you have (see below), and switches your default shell to zsh.
 
 > You can also change the font to any of the other [Powerline Patched Fonts](https://github.com/powerline/fonts) too if you don't like RobotoMono.
 
-**Terminal app:** Ubuntu 26.04.1 ships [Ptyxis](https://gitlab.gnome.org/chergert/ptyxis) as the
+**Terminal app:** Ubuntu 26.04 and 26.10 ship [Ptyxis](https://gitlab.gnome.org/chergert/ptyxis) as the
 default terminal, not GNOME Terminal (even if the `gnome-terminal` package happens to be installed
 too). The script detects whichever one is present (`command -v ptyxis` / `command -v gnome-terminal`)
-and configures its colors accordingly — Ptyxis via `ptyxis --import-palette` on
-`configs/Pixegami.palette` plus `gsettings`, GNOME Terminal via `dconf` on
+and configures it accordingly — Ptyxis via `ptyxis --import-palette` on
+`configs/Pixegami.palette` plus `gsettings` (palette, 97% opacity and the
+`Roboto Mono for Powerline 14` font, which the theme's Powerline glyphs need), GNOME Terminal via `dconf` on
 `configs/terminal_profile.dconf`. Ptyxis picks up the new palette live; GNOME Terminal only applies
 its new default profile to windows opened after the script runs, so close and reopen the terminal if
 you were using one.

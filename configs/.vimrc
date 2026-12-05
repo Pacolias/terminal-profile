@@ -1,9 +1,11 @@
 " VIM Configuration Profile
 
-" Use the PowerLine plugin. Auto-detect the installed Python 3 version's
-" site-packages path instead of hardcoding it (Ubuntu ships a newer Python 3
-" with every release, so a fixed version number like python3.8 goes stale).
-for s:powerline_bindings in split(glob($HOME . '/.local/lib/python3*/site-packages/powerline/bindings/vim'), '\n')
+" Use the PowerLine plugin. install_powerline.sh installs it from apt
+" (python3-powerline -> /usr/lib/python3/dist-packages); older setups that
+" used `pip3 install --user` have it under ~/.local/lib/python3.X instead,
+" so glob the Python version rather than hardcoding it (it changes with
+" every Ubuntu release).
+for s:powerline_bindings in split(glob('/usr/lib/python3/dist-packages/powerline/bindings/vim') . "\n" . glob($HOME . '/.local/lib/python3*/site-packages/powerline/bindings/vim'), '\n')
   execute 'set rtp+=' . s:powerline_bindings
 endfor
 

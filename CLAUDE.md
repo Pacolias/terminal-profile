@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 A personal terminal setup for Ubuntu/Linux (bash/zsh scripts + config files) that installs Powerline
 fonts, Oh My Zsh, and a customized Agnoster theme with a GNOME Terminal color profile. There is no
 build system, package manager, linter, or test suite — this repo is a set of installer shell scripts
-plus the dotfiles/config assets they copy into place. Scripts target Ubuntu 26.04.1 LTS.
+plus the dotfiles/config assets they copy into place. Scripts target Ubuntu 26.10 ("stonking" in apt; Python 3.14, Ptyxis 50) and still work on 26.04 LTS.
 
 ## Running the installers
 
@@ -38,19 +38,20 @@ calls need the GNOME desktop session's bus — running it as root or over SSH fa
 These are things that broke (or would break) on current Ubuntu vs. the Ubuntu 20 the scripts were
 originally written for — keep them in mind if bumping the target OS again:
 
-- `pip3 install --user powerline-status` needs `--break-system-packages` on Ubuntu 23.04+ (PEP 668
-  "externally-managed-environment"); `install_powerline.sh` already passes it.
-- `configs/.vimrc` no longer hardcodes a `python3.8` path for the Powerline vim binding — it globs
-  `~/.local/lib/python3*/site-packages/...` so it keeps working as Ubuntu's default Python 3 version
-  changes across releases.
+- Powerline is installed from apt (`python3-powerline`, plus `vim` and `fonts-powerline`) instead of
+  `pip3 install --user powerline-status`: pip needs `--break-system-packages` on Ubuntu 23.04+ (PEP 668)
+  and a `--user` install is tied to one Python minor version, which changes every release (3.14 on
+  26.10). The apt package puts the vim binding in `/usr/lib/python3/dist-packages/powerline/bindings/vim`.
+- `configs/.vimrc` no longer hardcodes a `python3.8` path for the Powerline vim binding — it adds the
+  apt path above and also globs `~/.local/lib/python3*/site-packages/...` for older pip-based installs.
 - Oh My Zsh's installer now lives at `ohmyzsh/ohmyzsh` on GitHub, not `robbyrussell/oh-my-zsh`
   (`raw.github.com` no longer redirects reliably); `install_terminal.sh` uses the current URL and runs
   it with `RUNZSH=no CHSH=no` so it doesn't drop into an interactive shell mid-script.
 - `neofetch` (README "Notes" section) was dropped from Debian/Ubuntu's repositories after the upstream
   project was archived; the README now points at `fastfetch` instead, themed via
   `configs/fastfetch-config.jsonc` (see below) rather than neofetch's `--ascii_colors`/`--colors` flags.
-- **Ubuntu 26.04.1 ships [Ptyxis](https://gitlab.gnome.org/chergert/ptyxis) as the default terminal
-  app, not GNOME Terminal** — confirmed by actually testing on Ubuntu 26.04.1 ("resolute" in apt), where
+- **Ubuntu 26.04/26.10 ship [Ptyxis](https://gitlab.gnome.org/chergert/ptyxis) as the default terminal
+  app, not GNOME Terminal** (26.10 doesn't even install `gnome-terminal`) — confirmed by actually testing on Ubuntu 26.04.1 ("resolute" in apt), where
   the foreground process of the terminal window is `ptyxis-agent` even though `gnome-terminal` was also
   installed and configured correctly. GNOME Terminal's dconf schema has zero effect on Ptyxis. See
   "Ptyxis theming" below for how `install_profile.sh` now handles this.
@@ -85,7 +86,13 @@ from user-imported ones.
 - **Selecting it**: `uuid=$(gsettings get org.gnome.Ptyxis default-profile-uuid | tr -d "'")` then
   `gsettings set "org.gnome.Ptyxis.Profile:/org/gnome/Ptyxis/Profiles/$uuid/" palette 'Pixegami'` (the
   palette's `Name=` value is also its id for lookup purposes). Ptyxis applies this live via a
-  `notify::palette` binding — no new window/restart needed, unlike GNOME Terminal.
+  `notify::palette` binding — no new window/restart needed, unlike GNOME Terminal. If
+  `default-profile-uuid` is empty the script falls back to the first entry of `profile-uuids`.
+- **Font and opacity**: the font is global in Ptyxis (`org.gnome.Ptyxis` `use-system-font`/`font-name`,
+  set to `Roboto Mono for Powerline 14` like the dconf profile); opacity is per profile
+  (`opacity`, a double 0.0–1.0, set to 0.97 = the dconf profile's 3% transparency).
+- Re-verified on Ubuntu 26.10 with Ptyxis 50.1: same palette format (bundled palettes still ship
+  `[Palette]`/`[Light]`/`[Dark]`), `--import-palette` and the GSettings keys above unchanged.
 - `dpkg -L ptyxis` lists no loose `.palette`/`.gresource` files — everything bundled is compiled
   directly into the ELF binary; `gresource list /usr/bin/ptyxis` / `gresource extract` work on it
   directly since GResource supports introspecting resources embedded in any binary, not just standalone

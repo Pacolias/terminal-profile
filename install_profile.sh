@@ -28,9 +28,9 @@ fi
 script_dir="$(cd "$(dirname "$0")" && pwd)"
 
 # dconf-cli gives us `dconf` (GNOME Terminal); libglib2.0-bin gives us
-# `gsettings` (Ptyxis, the default terminal on Ubuntu 26.04.1 - see
+# `gsettings` (Ptyxis, the default terminal on current Ubuntu - see
 # CLAUDE.md). Installing gnome-terminal itself is no longer forced here:
-# Ubuntu 26.04.1 ships Ptyxis by default, and `gnome-terminal` may not even
+# Ubuntu 26.04/26.10 ship Ptyxis by default, and `gnome-terminal` may not even
 # be installed. Whichever of the two is actually present gets configured
 # below.
 sudo apt-get update
@@ -53,7 +53,7 @@ cp "$script_dir/configs/.zshrc" ~/.zshrc
 # Copy the modified Agnoster Theme
 cp "$script_dir/configs/pixegami-agnoster.zsh-theme" ~/.oh-my-zsh/themes/pixegami-agnoster.zsh-theme
 
-# --- Ptyxis: the default terminal on Ubuntu 26.04.1 ---
+# --- Ptyxis: the default terminal on Ubuntu 26.04 / 26.10 ---
 # Ptyxis doesn't take raw RGB per profile like GNOME Terminal; it picks a
 # named/imported "palette" (a .palette keyfile with [Light] and [Dark]
 # sections - `ptyxis --import-palette` is the only supported way to add
@@ -66,7 +66,24 @@ if command -v ptyxis >/dev/null 2>&1; then
 	ptyxis --import-palette "$script_dir/configs/Pixegami.palette"
 
 	ptyxis_uuid=$(gsettings get org.gnome.Ptyxis default-profile-uuid | tr -d "'")
-	gsettings set "org.gnome.Ptyxis.Profile:/org/gnome/Ptyxis/Profiles/$ptyxis_uuid/" palette 'Pixegami'
+	if [ -z "$ptyxis_uuid" ]; then
+		# Fresh install where Ptyxis hasn't picked a default yet: use the
+		# first profile it knows about.
+		ptyxis_uuid=$(gsettings get org.gnome.Ptyxis profile-uuids | sed -n "s/^[^']*'\([^']*\)'.*/\1/p")
+	fi
+	if [ -z "$ptyxis_uuid" ]; then
+		echo "warning: Ptyxis has no profile yet; open Ptyxis once and re-run this script." >&2
+	else
+		ptyxis_profile="org.gnome.Ptyxis.Profile:/org/gnome/Ptyxis/Profiles/$ptyxis_uuid/"
+		gsettings set "$ptyxis_profile" palette 'Pixegami'
+		# Same 3% background transparency as the GNOME Terminal profile.
+		gsettings set "$ptyxis_profile" opacity 0.97
+	fi
+
+	# The font is global in Ptyxis (not per profile). Same font as the
+	# GNOME Terminal profile; the Powerline glyphs in the zsh theme need it.
+	gsettings set org.gnome.Ptyxis use-system-font false
+	gsettings set org.gnome.Ptyxis font-name 'Roboto Mono for Powerline 14'
 fi
 
 # --- GNOME Terminal: kept as a fallback for setups that still use it ---
